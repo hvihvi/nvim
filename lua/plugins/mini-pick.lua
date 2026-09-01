@@ -1,8 +1,10 @@
--- mini.pick + mini.extra, installed via the built-in `vim.pack` manager.
+-- mini.pick + related modules, installed via the built-in `vim.pack` manager.
 --   mini.pick: minimal, fast fuzzy picker (files, grep, buffers, ...)
 --   mini.extra: extra pickers built on mini.pick (diagnostics, oldfiles, ...)
 --   mini.icons: file/folder icons used by mini.pick (needs a Nerd Font).
---   See `:help mini.pick`, `:help mini.extra`, `:help mini.icons`.
+--   mini.visits: persistent project-aware file frecency tracking.
+--   See `:help mini.pick`, `:help mini.extra`, `:help mini.icons`,
+--   and `:help mini.visits`.
 
 -- Install (blobless clone on first run) and add to runtimepath.
 -- `confirm = false` installs without the interactive confirmation prompt.
@@ -10,10 +12,12 @@ vim.pack.add({
   { src = 'https://github.com/echasnovski/mini.pick' },
   { src = 'https://github.com/echasnovski/mini.extra' },
   { src = 'https://github.com/echasnovski/mini.icons' },
+  { src = 'https://github.com/nvim-mini/mini.visits' },
 }, { confirm = false })
 
 -- Icons must be set up before the picker shows items so it can pick them up.
 require('mini.icons').setup()
+require('mini.visits').setup()
 
 local pick = require 'mini.pick'
 local extra = require 'mini.extra'
@@ -51,9 +55,13 @@ map('<leader>fb', pick.builtin.buffers, '[F]ind [B]uffers')
 map('<leader>fh', pick.builtin.help, '[F]ind [H]elp')
 map('<leader>fr', pick.builtin.resume, '[F]ind [R]esume last picker')
 
--- Convenience aliases outside the <leader>f group
+-- Convenience file lists outside the <leader>f group.
 map('<leader>o', pick.builtin.files, 'Find files (alias for <leader>ff)')
-map('<leader>e', extra.pickers.oldfiles, 'Recent files (oldfiles)')
+-- Preserve visit order while filtering instead of replacing it with path-only
+-- fuzzy ranking.
+map('<leader>e', function()
+  extra.pickers.visit_paths { cwd = '', recency_weight = 1, preserve_order = true }
+end, 'Recent files (all projects)')
 map('<leader>sa', pick.builtin.grep_live, '[S]earch [A]ll files (live grep)')
 
 -- Extra pickers (mini.extra)

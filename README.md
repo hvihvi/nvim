@@ -5,6 +5,7 @@ A modern, minimal Neovim configuration built on **native Neovim features**:
 - **Plugins** — managed by the built-in [`vim.pack`](https://neovim.io/doc/user/pack.html) (no external plugin manager).
 - **LSP** — the native `vim.lsp` API (`vim.lsp.config` / `vim.lsp.enable`), no `nvim-lspconfig`.
 - **Picker** — [`mini.pick`](https://github.com/echasnovski/mini.nvim) (+ `mini.extra`, `mini.icons`).
+- **File visits** — [`mini.visits`](https://github.com/nvim-mini/mini.nvim) provides persistent project-aware frecency.
 - **Treesitter** — [`nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) `main`-branch rewrite, with highlighting/folding/indent and a native incremental-selection reimplementation.
 
 ## Requirements
@@ -50,7 +51,7 @@ nvim
 
 That's it. On first launch:
 
-1. **`vim.pack` auto-installs** all plugins (mini.pick/extra/icons,
+1. **`vim.pack` auto-installs** all plugins (mini.pick/extra/icons/visits,
    nvim-treesitter) — no prompt. Plugin revisions are pinned in
    `nvim-pack-lock.json`.
 2. **Treesitter parsers compile** in the background (via the tree-sitter CLI).
@@ -119,7 +120,7 @@ Leader is `<Space>`.
 | `<leader>ff` / `fg` / `fb` | find files / live grep / buffers |
 | `<leader>fh` / `fr` | help / resume last picker |
 | `<leader>o` | find files (alias for `<leader>ff`) |
-| `<leader>e` / `<leader>sa` | recent files / live grep all files |
+| `<leader>e` / `<leader>sa` | recent visited files across projects / live grep all files |
 | `<leader>fé` / `fo` / `fk` | diagnostics / old files / keymaps |
 | `<leader>fw` / `f/` | grep word under cursor / lines in buffer |
 | `<leader>fd` / `<leader>fu` | goto definition (like `gd`) / find usages (references) |

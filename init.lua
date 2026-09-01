@@ -4,6 +4,9 @@ vim.g.maplocalleader = ' '
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
+-- Rank insert-mode completion candidates by fuzzy match quality.
+vim.opt.completeopt = { 'menuone', 'noselect', 'popup', 'fuzzy' }
+
 vim.opt.number = true
 
 vim.opt.mouse = 'a'
@@ -140,4 +143,3 @@ if godot_root then
     vim.fn.serverstart(pipe)
   end
 end
-
