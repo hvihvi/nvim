@@ -123,6 +123,7 @@ end)
 --    require it here. The lockfile lives at `nvim-pack-lock.json` (committed).
 require 'plugins.tokyonight'
 require 'plugins.mini-pick'
+require 'plugins.mini-files'
 require 'plugins.treesitter'
 require 'plugins.mini-clue'
 require 'plugins.git'
