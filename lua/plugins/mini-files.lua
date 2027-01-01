@@ -45,6 +45,12 @@ vim.api.nvim_create_autocmd('User', {
       end
       files.trim_left()
     end, { buffer = args.data.buf_id, nowait = true, desc = 'Go in entry + trim left' })
+
+    -- <C-s>: apply pending edits (same as `=`), mirroring the global "save"
+    -- mapping, which can't work here (`:w` fails: these buffers have buftype set).
+    -- In insert mode, leave insert first, like the global <C-s> does.
+    vim.keymap.set('n', '<C-s>', files.synchronize, { buffer = args.data.buf_id, desc = 'Apply file system edits' })
+    vim.keymap.set('i', '<C-s>', '<Esc><Cmd>lua MiniFiles.synchronize()<CR>', { buffer = args.data.buf_id, desc = 'Apply file system edits' })
   end,
 })
 
